@@ -20,8 +20,15 @@ on:
 
 jobs:
   build:
-    runs-on: ubuntu-22.04'=
+    runs-on: ubuntu-22.04
     steps:
+    - name: Show event details
+      run: |
+            echo "Repository: ${{ github.repository }}"
+            echo "Actor: ${{ github.actor }}"
+            echo "Event: ${{ github.event_name }}"
+            echo "Branch/Ref: ${{ github.ref }}"
+            echo "Commit: ${{ github.sha }}"
     - name: Checkout code
       uses: actions/checkout@v4
 
