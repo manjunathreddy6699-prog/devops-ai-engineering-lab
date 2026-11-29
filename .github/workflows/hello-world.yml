@@ -20,13 +20,17 @@ on:
 
 jobs:
   build:
-    runs-on: ubuntu-22.04
+    runs-on: ubuntu-22.04'=
     steps:
-      - name: build job
-        run: echo ${{ env.APP_NAME }}
-      - name: prints
-        run: echo Hello, ${{ env.APP_NAME }}
+    - name: Checkout code
+      uses: actions/checkout@v4
 
+    - name: List files
+      run: ls -la
+
+    - name: Show current directory
+      run: pwd
+      
   test:
     needs: build
     runs-on:  ubuntu-22.04
