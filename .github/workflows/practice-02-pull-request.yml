@@ -18,8 +18,6 @@ jobs:
       run: echo "$GITHUB_EVENT_NAME"
     - name: Display source branch
       run: echo "$GITHUB_HEAD_REF"
-    - name: Diplay message
-      run: echo "GitHub Actions workflow started"
     - name: Display target branch name
       run: echo "$GITHUB_BASE_REF"
     - name: Display commit id
