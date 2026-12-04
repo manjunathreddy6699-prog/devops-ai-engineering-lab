@@ -1,0 +1,24 @@
+name: branch-path-filter
+on: 
+
+  push:
+    branches:
+      - main
+    paths:
+      - 'adf/**'
+
+  pull_request:
+    branches:
+      - main
+
+    paths:
+      - 'adf/**'
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: test
+        run: echo 'testing is in progress.'
+
+    
