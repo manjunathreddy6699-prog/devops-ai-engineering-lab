@@ -16,7 +16,7 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
-    if: ${{inputs.environment}} == 'dev' || ${{inputs.environment} == 'uat' || ${{inputs.environment}} == 'prod'
+    if: ${{ inputs.environment == 'dev' || inputs.environment  == 'uat' ||  inputs.environment  == 'prod' }}
     steps:
       - name: Display message
         run: echo 'manual execution started.'
