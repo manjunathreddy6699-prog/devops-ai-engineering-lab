@@ -4,7 +4,7 @@ on:
     branches:
       - main
     paths:
-      - */*/practice-07-conditions-expressions.yml
+      - '*/*/practice-07-conditions-expressions.yml'
 
 jobs:
   build:
