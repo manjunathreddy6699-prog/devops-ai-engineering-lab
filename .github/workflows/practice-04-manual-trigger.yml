@@ -11,11 +11,12 @@ on:
         options:
           - dev
           - uat
-          - main
+          - prod
 
 jobs:
   build:
     runs-on: ubuntu-latest
+    if: ${{inputs.environment}} == 'dev' || ${{inputs.environment} == 'uat' || ${{inputs.environment}} == 'prod'
     steps:
       - name: Display message
         run: echo 'manual execution started.'
@@ -24,4 +25,4 @@ jobs:
       - name: Display branch selected for execution
         run: echo "$GITHUB_REF_NAME"
       - name: Display selected environment
-        run: echo " ${{ inputs.environment }} "
+        run: echo " Deploying to ${{ inputs.environment }} "
