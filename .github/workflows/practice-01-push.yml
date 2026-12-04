@@ -16,7 +16,7 @@ jobs:
     - name: Diplay message
       run: echo "GitHub Actions workflow started"
     - name: Display branch name
-      run: echo "$GITHUB_REF"
+      run: echo "$$GITHUB_REF_NAME"
     - name: Display commit id
       run: echo "$GITHUB_SHA"
       
