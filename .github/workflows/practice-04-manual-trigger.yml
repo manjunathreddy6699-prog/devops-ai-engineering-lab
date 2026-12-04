@@ -5,7 +5,7 @@ on:
     inputs:
       
       environment:
-        description: 'Branch name need be selected'
+        description: 'Select deployment environment'
         required: true
         type: choice
         options:
