@@ -9,5 +9,11 @@ jobs:
     runs-on: ubuntu-latest
     steps: 
       - name: workflow started
-        if:  ${{ github.ref == 'main' && github.event_name == 'push' }}
         run: echo 'workflow started'
+      - name: Branch is main
+        if: ${{ github.ref_name == 'main' }}
+        run:  echo "Branch is main"
+      - name: Check event
+        if: ${{ github.action == 'push' }}
+        run: echo "Event is push"
+      
