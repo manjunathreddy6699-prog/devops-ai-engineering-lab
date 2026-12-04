@@ -7,7 +7,7 @@ on:
       - '*/*/practice-09-startswith-condition.yml'
 jobs:
   build:
-    runs-on: ubbuntu-latest
+    runs-on: ubuntu-latest
     steps:
       - name: Workflow started
         run: echo "Workflow started"
