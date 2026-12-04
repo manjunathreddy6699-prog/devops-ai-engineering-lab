@@ -15,11 +15,11 @@ jobs:
         if: startsWith(github.ref, 'refs/heads')
         run: echo "branch reference starts with ${{ github.ref }}"
       - name: start only if branch reference starts with
-        if: contains(github.ref, 'main')
+        if: startsWith(github.ref, 'main')
         run: "start only if branch reference starts with main"
       - name: branch reference ends with
         if: endsWith(github.ref, 'main')
         run: echo "branch reference ends with ${{ github.ref_name}}"
       - name: start only if branch reference ends with
-        if: contains(github.ref, 'main')
+        if: endsWith(github.ref, 'main')
         run: echo "start only if branch reference ends with main"
