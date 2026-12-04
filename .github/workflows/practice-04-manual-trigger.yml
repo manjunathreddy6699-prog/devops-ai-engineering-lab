@@ -5,12 +5,12 @@ on:
 
 jobs:
   build:
-    runs-on: ubuntu-slim
+    runs-on: ubuntu-latest
     steps:
       - name: Display message
         run: echo 'manual execution started.'
       - name: Display execute name
-        run: echo '$GITHUB_TRIGGERING_ACTOR'
+        run: echo '$GITHUB_ACTOR'
       - name: Display branch selected for execution
         run: echo '$GITHUB_REF_NAME'
   
