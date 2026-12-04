@@ -30,7 +30,7 @@ jobs:
         run: echo "Deploying to DEV"
       - name: Deploy to UAT
         if: ${{ inputs.environment == 'uat' }}
-        run: echo "Deploying to DEV"
+        run: echo "Deploying to UAT"
       - name: Deploy to PROD
         if: ${{ inputs.environment == 'prod' }}
         run: echo "Deploying to PROD"
