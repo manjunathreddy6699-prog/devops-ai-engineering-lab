@@ -5,7 +5,7 @@ on:
     branches: 
       - main
     paths:
-      - '.github/workflows/practice-02-push.yml'
+      - '.github/workflows/feature/practice-02-push.yml'
     
   pull_request:
     branches:
