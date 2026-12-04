@@ -6,17 +6,19 @@ on:
   schedule:
     - cron: '00 6 1 * *'
   
-  push:
-    paths: 
-      - '.github/workflows/**'
-    branches: [ "main" ]
+  #push:
+  #  paths: 
+  #    - '.github/workflows/**'
+  #  branches: [ "main" ]
     
 
-  pull_request:
-    paths:
-      - '.github/workflows/**'
-    branches:
-      - main
+  #pull_request:
+  #  paths:
+  #    - '.github/workflows/**'
+  #  branches:
+  #    - main
+
+  workflow_dispatch: 
 
 jobs:
   build:
