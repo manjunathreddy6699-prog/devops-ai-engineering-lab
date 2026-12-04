@@ -14,6 +14,6 @@ jobs:
         if: ${{ github.ref_name == 'main' }}
         run:  echo "Branch is main"
       - name: Check event
-        if: ${{ github.action == 'push' }}
+        if: ${{ github.event_name == 'push' }}
         run: echo "Event is push"
       
