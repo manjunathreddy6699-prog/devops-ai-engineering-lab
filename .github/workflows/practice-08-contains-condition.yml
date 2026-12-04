@@ -1,0 +1,21 @@
+name: contains-condition
+on: 
+  push:
+    branches:
+      - main
+    paths:
+      - .github/workflows/practice-08-contains-condition.yml
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Workflow started
+        run: echo "Workflow started"
+      - name: current branch name
+        if: contains(github.ref, 'main')
+        run: echo "branch name is main"
+      - name: event name
+        if: contains(github.event_name, 'push')
+        run: echo "event is push"
+    
