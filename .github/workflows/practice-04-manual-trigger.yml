@@ -2,6 +2,16 @@ name: manual-trigger
 
 on: 
   workflow_dispatch:
+    inputs:
+      
+      brances:
+        description: 'Branch name need be selected'
+        required: true
+        type: choice
+        options:
+          - dev
+          - uat
+          - main
 
 jobs:
   build:
