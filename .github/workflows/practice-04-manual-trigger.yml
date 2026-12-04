@@ -1,0 +1,16 @@
+name: manual-trigger
+
+on: 
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-slim
+    steps:
+      - name: Display message
+        run: echo 'manual execution started.'
+      - name: Display execute name
+        run: echo '$GITHUB_TRIGGERING_ACTOR'
+      - name: Display branch selected for execution
+        run: echo '$GITHUB_REF_NAME'
+  
