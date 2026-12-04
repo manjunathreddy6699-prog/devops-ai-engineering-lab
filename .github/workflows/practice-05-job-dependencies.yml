@@ -3,7 +3,8 @@ on:
   push:
     branches:
       - main
-
+    paths:
+      - '.github/workflows/practice-05-job-dependencies.yml'
 jobs:
   build:
     runs-on: ubuntu-latest
