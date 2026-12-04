@@ -1,0 +1,28 @@
+name: Practice Push Trigger
+
+on:
+  push:
+    branches: 
+      - main
+  pull_request:
+    branches:
+      - main
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: checkout repo
+      uses: actions/checkout@v4
+    - name: Display event name
+      run: echo "$GITHUB_EVENT_NAME"
+    - name: Display source branch
+      run: echo "$GITHUB_HEAD_REF"
+    - name: Diplay message
+      run: echo "GitHub Actions workflow started"
+    - name: Display target branch name
+      run: echo "GITHUB_BASE_REF"
+    - name: Display commit id
+      run: echo "$GITHUB_SHA"
+      
+    
