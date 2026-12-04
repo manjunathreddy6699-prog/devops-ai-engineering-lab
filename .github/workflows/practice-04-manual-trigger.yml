@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       
-      brances:
+      environment:
         description: 'Branch name need be selected'
         required: true
         type: choice
