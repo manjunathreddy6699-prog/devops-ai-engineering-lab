@@ -1,0 +1,22 @@
+name: status-functions
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - '*/*/practice-10-status-functions.yml'
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Workflow started
+        run: echo "Workflow started"
+      - name: if success
+        if: success()
+        run: echo "succesful step"
+      - name: failure
+        if: failure()
+        run: echo 'failed step'
+      - name: always
+        if: always()
+        run: echo "always step"
