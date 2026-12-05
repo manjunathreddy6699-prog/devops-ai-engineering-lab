@@ -15,11 +15,13 @@ jobs:
         run: touch build-info.txt
       - name: Write
         run: echo "ADF build completed successfully" >> "build-info.txt"
+      - name: test
+        run: ls -lrt
       - name: Upload a Build Artifact
         uses: actions/upload-artifact@v7.0.2
         with:
           name: build-artifact
-          path: adf/
+          path: adf/build-info.txt
 
   deploy:
     needs: build
