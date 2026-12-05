@@ -30,7 +30,7 @@ jobs:
         uses: actions/download-artifact@v8.0.2
         with:
           name: build-artifact
-          path: adf/build-info.txt
+          path: adf
       
       - name: print artifact
-        run: ls -lrt && cd adf && ls -lrt && cd build-info.txt && ls -lrt && cat 'build-info.txt'
+        run: cat adf/build-info.txt
