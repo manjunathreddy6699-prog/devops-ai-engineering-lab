@@ -10,9 +10,10 @@ jobs:
   build:
     runs-on: ubuntu-latest
     outputs:
-       id : app_ver
+       id : ${{ steps.app_ver.outputs.app_version}}
     steps:
       - name: Building application
+        id: app_ver
         run: echo "app_version= 1.0.0" >> "$GITHUB_OUTPUT"
 
   deploy:
