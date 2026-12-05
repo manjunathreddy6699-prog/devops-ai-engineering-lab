@@ -11,7 +11,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Print both variables
-        run: echo ${{ vars.APP_ENV }} ${{ vars.APP_NAME }}
+        run: echo ""{{ app_env $vars.APP_ENV app_name $vars.APP_NAME }}
       - name: Print env
         if: ${{vars.APP_ENV == 'dev'}}
         run: echo ${{vars.APP_ENV }}
