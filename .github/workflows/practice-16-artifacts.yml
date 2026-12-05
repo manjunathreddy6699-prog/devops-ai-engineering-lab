@@ -34,4 +34,4 @@ jobs:
       - name: test
         run: ls -lrt && cd adf && ls -lrt && cd build-info.txt && ls -lrt
       - name: print artifact
-        run: ls -lrt && cat 'build-info.txt'
+        run: cd /adf && ls -lrt && cat 'build-info.txt'
