@@ -1,0 +1,23 @@
+name: job-outputs
+on: 
+  push:
+    branches:
+      - main
+    paths:
+      - '.github/workflows/practice-15-job-outputs.yml'
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    outputs:
+       id : app_ver
+    steps:
+      - name: Building application
+        run: echo "app_version= 1.0.0" >> "$GITHUB_OUTPUT"
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - name: deploy
+        run: echo "${{needs.build.outputs.app_version}}"
