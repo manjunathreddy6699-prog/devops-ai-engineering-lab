@@ -34,4 +34,4 @@ jobs:
           path: adf/build-info.txt
 
       - name: print artifact
-        run: cat "adf/"
+        run: cat "build-info.txt"
