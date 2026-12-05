@@ -21,7 +21,7 @@ jobs:
         uses: actions/upload-artifact@v7.0.2
         with:
           name: build-artifact
-          path: adf/build-info.txt
+          path: build-info.txt
 
   deploy:
     needs: build
