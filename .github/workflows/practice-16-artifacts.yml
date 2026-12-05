@@ -34,4 +34,4 @@ jobs:
           path: adf/build-info.txt
 
       - name: print artifact
-        run: cat "$GITHUB_WORKSPACE/build-info.txt"
+        run: cat "$GITHUB_WORKSPACE/adf/build-info.txt"
