@@ -19,6 +19,6 @@ jobs:
         if: cancelled()
         run: echo 'Workflow was cancelled'
       - name: Workflow was not cancelled
-        if: !cancelled()
+        if: ! cancelled()
         run: echo 'Workflow was not cancelled'
         
