@@ -1,0 +1,24 @@
+name: cancelled-condition
+
+on: 
+  push:
+    branches:
+      - main
+    paths:
+      - '*/*/practice-11-cancelled-condition.yml'
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Workflow started
+        run: echo 'Workflow started'
+      - name: sleep
+        run: sleep 10
+      - name: Workflow was cancelled
+        if: cancelled()
+        run: echo 'Workflow was cancelled'
+      - name: Workflow was not cancelled
+        if: !cancelled()
+        run: echo 'Workflow was not cancelled'
+        
