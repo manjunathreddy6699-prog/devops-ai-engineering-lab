@@ -21,4 +21,4 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: deploy
-        run: echo "${{needs.build.outputs.id.app_ver}}"
+        run: echo "${{needs.build.outputs.id}}"
