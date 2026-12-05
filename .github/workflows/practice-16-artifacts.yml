@@ -32,6 +32,6 @@ jobs:
           name: build-artifact
           path: adf/build-info.txt
       - name: test
-        run: ls -lrt && cd adf && ls -lrt
+        run: ls -lrt && cd adf && ls -lrt && tar -xvcf build-info.txt && cd build-info.txt && cd build-info.txt && ls -lrt
       - name: print artifact
-        run: cat build-info.txt
+        run: cat *.txt
