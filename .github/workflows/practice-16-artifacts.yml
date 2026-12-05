@@ -1,0 +1,35 @@
+name: artifacts
+
+on: 
+  push:
+    branches:
+      - main
+    paths:
+      - '*/*/practice-16-artifacts.yml'
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Create a file
+        run: touch build-info.txt
+      - name: Write
+        run: echo "ADF build completed successfully" >> "build-info.txt"
+      - name: Upload a Build Artifact
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: build-artifact
+          path: adf/
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download a Build Artifact
+        uses: actions/download-artifact@v8.0.2
+        with:
+          name: build-artifact
+          path: adf/build-info.txt
+
+      - name: print artifact
+        run: cat "adf/"
