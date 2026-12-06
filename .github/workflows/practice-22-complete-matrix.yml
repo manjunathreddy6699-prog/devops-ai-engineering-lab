@@ -1,0 +1,33 @@
+name: complete-matrix
+
+on: 
+  push:
+    branches:
+      - main
+    paths:
+      - '.github/workflows/practice-22-complete-matrix.yml'
+
+jobs:
+  build:      
+    strategy:
+      max-parallel: 2
+      fail-fast: false
+      matrix:
+        os: [Ubuntu, Windows, macOS]
+        python-version: [3.11, 3.12]
+        exclude:
+          - os : Windows
+            python-version: 3.11
+        include:
+          - environment: "production"
+            os: Ubuntu
+            python-version: 3.12
+    runs-on: ${{matrix.os}}
+    steps:
+      - name:  Setup Python
+        uses: actions/setup-python@v7.1.0
+        with:
+          python-version: ${{matrix.python-version}}
+      - name: Print os python version environment
+        run: echo ${{matrix.os}} && echo ${{matrix.python-version}} $$ echo ${{matrix.environment}}
+            
