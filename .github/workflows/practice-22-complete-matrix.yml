@@ -16,7 +16,7 @@ jobs:
         os: [ubuntu-latest,windows-latest,macos-latest]
         python-version: [3.11, 3.12]
         exclude:
-          - os : Windows
+          - os : windows-latest
             python-version: 3.11
         include:
           - environment: "production"
@@ -29,5 +29,5 @@ jobs:
         with:
           python-version: ${{matrix.python-version}}
       - name: Print os python version environment
-        run: echo ${{matrix.os}} && echo ${{matrix.python-version}} $$ echo ${{matrix.environment}}
+        run: echo ${{matrix.os}} && echo ${{matrix.python-version}} && echo ${{matrix.environment}}
             
