@@ -22,5 +22,5 @@ jobs:
       - name: python version
         run: echo ${{ matrix.python-version}}
       - name: prod env python version
-        run: echo ${{ matrix.environment.python-version}}
+        run: echo "{{ python $matrix.environment $matrix.environment.python-version}}"
           
