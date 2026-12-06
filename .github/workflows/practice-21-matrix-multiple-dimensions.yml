@@ -1,0 +1,20 @@
+name: matrix-multiple-dimensions
+
+on: 
+  push:
+    branches:
+      - main
+    paths:
+      - '.github/workflows/practice-21-matrix-multiple-dimensions.yml'
+
+jobs:
+  build:
+    strategy:
+      matrix:
+        os: [ubuntu-latest,windows-latest]
+        python-version: [3.11,3.12]
+    runs-on: ${{matrix.os}}
+    steps:
+      - name: os and python version
+        run: echo ${{runner.os}} && echo ${{matrix.python-version}} && echo ${{matrix.os}}
+        
