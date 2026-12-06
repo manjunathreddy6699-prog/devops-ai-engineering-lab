@@ -20,4 +20,4 @@ jobs:
         with:
           python-version:  ${{matrix.python-versions}}
       - name: print python version
-        run: run python --version
+        run: python --version
