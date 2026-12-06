@@ -20,7 +20,7 @@ jobs:
             python-version: 3.11
         include:
           - environment: "production"
-            os: Ubuntu
+            os: ubuntu-latest
             python-version: 3.12
     runs-on: ${{matrix.os}}
     steps:
