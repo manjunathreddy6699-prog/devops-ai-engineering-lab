@@ -5,7 +5,7 @@ on:
     branches:
       - main
     paths:
-      - '*/*/practice-19-matrix-include-exclude.yml'
+      - '*/*/python-practice-19-matrix-include-exclude.yml'
 
 jobs:
   build:
