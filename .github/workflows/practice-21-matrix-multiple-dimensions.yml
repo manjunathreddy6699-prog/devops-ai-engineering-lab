@@ -16,5 +16,8 @@ jobs:
     runs-on: ${{matrix.os}}
     steps:
       - name: os and python version
-        run: echo ${{runner.os}} && echo ${{matrix.python-version}} && echo ${{matrix.os}}
+        run: |
+          echo "OS: ${{ matrix.os }}"
+          echo "Python: ${{ matrix.python-version }}"
+          echo "Environment: ${{ matrix.environment || 'not-set' }}"
         
