@@ -1,0 +1,21 @@
+name: practice-20-matrix-os
+
+on: 
+  push:
+    branches:
+      - main
+    paths:
+      - '.github/workflows/practice-20-matrix-os.yml'
+
+jobs:
+  build:
+    strategy:
+      matrix:
+        os: [ubuntu-latest,windows-latest,macos-latest]
+    runs-on: ${{matrix.os}}
+    steps:
+      - name: operating system
+        run:  echo ${{matrix.os}}
+      - name:  runner
+        run: echo ${{runner.os}}
+        
