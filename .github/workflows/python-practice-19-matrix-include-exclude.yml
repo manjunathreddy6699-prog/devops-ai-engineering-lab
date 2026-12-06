@@ -14,13 +14,13 @@ jobs:
       matrix:
         python-version: ['3.10', '3.11', '3.12']
         exclude: 
-          - python-version: 3.10
+          - python-version: '3.10'
         include:
           - environment: production
-            python-version: 3.12
+            python-version: '3.12'
     steps:
       - name: python version
         run: echo ${{ matrix.python-version}}
       - name: prod env python version
-        run: echo ${{ matrix.environment}}
+        run: echo ${{ matrix.environment.python-version}}
           
