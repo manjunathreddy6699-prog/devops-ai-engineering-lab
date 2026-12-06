@@ -13,7 +13,7 @@ jobs:
       max-parallel: 2
       fail-fast: false
       matrix:
-        os: [Ubuntu, Windows, macOS]
+        os: [ubuntu-latest,windows-latest,macos-latest]
         python-version: [3.11, 3.12]
         exclude:
           - os : Windows
