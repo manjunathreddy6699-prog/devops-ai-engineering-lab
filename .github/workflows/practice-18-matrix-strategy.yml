@@ -1,0 +1,23 @@
+name: matrix-strategy
+
+on: 
+  push:
+    branches:
+      - main
+    paths:
+      - '*/*/practice-18-matrix-strategy.yml'
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix: 
+        python-versions: [ 3.10, 3.11 ,3.12]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Setup Python
+        uses: actions/setup-python@v7.1.0
+        with:
+          python-version:  ${{matrix.python-versions}}
+      - name: print python version
+        run: run python --version
