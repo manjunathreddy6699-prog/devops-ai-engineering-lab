@@ -1,1 +1,23 @@
+name: reusable-build
+on:
+  workflow_call:
+    inputs:
+      environment:
+        description: "Deployment environment"
+        type: string
+        required: true
+      app_name:
+        type: string
+        required: true
 
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Print the environment
+        run: echo "${{ inputs.environment }}"
+      - name: Print the application name
+        run: echo "${{ inputs.app_name }}"
+        
+      
+  
