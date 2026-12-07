@@ -19,8 +19,7 @@ jobs:
   build:
     runs-on: ubuntu-latest
     outputs:
-      
-      build-version: ${{steps.build-version.outputs.verison}}
+      build-version: ${{steps.build-version.outputs.version}}
     steps:
       - name: Print the environment
         run: echo "${{ inputs.environment }}"
