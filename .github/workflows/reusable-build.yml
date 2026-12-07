@@ -9,15 +9,29 @@ on:
       app_name:
         type: string
         required: true
+    outputs:
+      build-version:
+        description: "Generated build version"
+        value: ${{jobs.build.outputs.build-version}}
+        
 
 jobs:
   build:
     runs-on: ubuntu-latest
+    outputs:
+      
+      build-version: ${{steps.build-version.outputs.verison}}
     steps:
       - name: Print the environment
         run: echo "${{ inputs.environment }}"
       - name: Print the application name
         run: echo "${{ inputs.app_name }}"
+      - name: Build version
+        id: build-version
+        run:  echo "version=${{ github.sha}}" >> $GITHUB_OUTPUT
+        
+          
+        
         
       
   
