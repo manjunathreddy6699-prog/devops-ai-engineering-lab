@@ -1,0 +1,29 @@
+name: environments
+on: 
+  push:
+    branches:  
+      - dev
+    paths: 
+      - ".github/workflows/practice-24-environments.yml"
+
+  pull_request:
+    branches: 
+      - uat
+      - main
+    paths: 
+      - ".github/workflows/practice-24-environments.yml"
+      
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: deploy
+        if: "${{ github.ref_name == 'dev'  &&  github.event == 'push' }}"
+        run: echo "deploying to the ${{ github.ref_name}} "
+      - name: deploy 
+        if: "${{ github.ref_name == 'uat' && github.event == 'pull_request' }}"
+        run:  echo "deploying to the ${{ github.ref_name}} "
+      - name: deploy
+        if: "${{ github.ref_name == 'prod' && github.event == 'pull_request'}}"
+        run:  echo "deploying to the ${{ github.ref_name}}"
+        
