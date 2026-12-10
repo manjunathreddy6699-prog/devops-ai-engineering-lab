@@ -36,7 +36,14 @@ jobs:
       - name: create varibale with secret value
         env:
           secret_val : ${{ secrets.API_TOKEN }}
-        run:  echo "${{ env.secret_val }} is not null "
+        run:  |
+          if
+           [-z "$secret_val" ];then
+            echo "$secret_val is missing"
+            exit 1
+            else:
+            echo "$secret_val received successfully"
+          fi
         
         
           
