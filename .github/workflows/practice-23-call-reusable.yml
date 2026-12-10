@@ -19,7 +19,7 @@ jobs:
     needs: build
     runs-on: ubuntu-latest
     steps:
-      - name: print reusable workflow output
+      - name: print reusable workflow output 
         run: echo "${{ needs.build.outputs.build-version }}"
     
     
