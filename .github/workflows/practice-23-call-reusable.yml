@@ -9,10 +9,12 @@ on:
 jobs:
   build:
     uses: ./.github/workflows/reusable-build.yml
+    secrets:
+      API_TOKEN: ${{ secrets.API_TOKEN}}
     with:
       environment: dev
       app_name: adf-project
-  
+      
   display-output:
     needs: build
     runs-on: ubuntu-latest
