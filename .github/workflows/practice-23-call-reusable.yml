@@ -10,6 +10,9 @@ jobs:
   build:
     uses: ./.github/workflows/reusable-build.yml
     secrets: inherit
+    permissions: 
+      contents: read
+      id-token: write
     with:
       environment: dev
       app_name: adf-project
