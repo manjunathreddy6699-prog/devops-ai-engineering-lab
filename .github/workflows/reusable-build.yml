@@ -37,8 +37,7 @@ jobs:
         env:
           secret_val : ${{ secrets.API_TOKEN }}
         run:  |
-          if
-           [-z "$secret_val" ];then
+          if [ -z "$secret_val" ]; then
             echo "$secret_val is missing"
             exit 1
             else:
