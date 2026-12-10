@@ -35,13 +35,13 @@ jobs:
         run:  echo "version=${{ github.sha}}" >> $GITHUB_OUTPUT
       - name: create varibale with secret value
         env:
-          secret_val : ${{ secrets.API_TOKEN }}
+          secret_val: ${{ secrets.API_TOKEN }}
         run:  |
           if [ -z "$secret_val" ]; then
-            echo "$secret_val is missing"
+            echo "API_TOKEN is missing"
             exit 1
             else:
-            echo "$secret_val received successfully"
+            echo "API_TOKEN received successfully"
           fi
         
         
