@@ -34,11 +34,9 @@ jobs:
         id: build-version
         run:  echo "version=${{ github.sha}}" >> $GITHUB_OUTPUT
       - name: create varibale with secret value
-        id : sec_val_id
-        run:  echo "sec_val=${{ secrets.API_TOKEN}}" >> $GITHUB_OUTPUT
-      - name:  secret validation
-        if:  ${{ steps.sec_val_id.outputs != ''}}
-        run: echo "${{steps.sec_val_id.outputs}} is not null"
+        env:
+          secret_val : ${{ secrets.API_TOKEN }}
+        run:  echo "${{ env.secret_val }} is not null "
         
         
           
