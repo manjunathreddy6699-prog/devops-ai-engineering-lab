@@ -15,13 +15,18 @@ jobs:
     name: Set environment
     runs-on: ubuntu-latest
     if: ${{ github.event_name == 'push'}}
-    steps:
-      - run: echo ${{github.ref}}
     outputs:
-      environment : ${{github.ref == 'refs/heads/prod' && 'prod' || github.ref == 'refs/heads/uat' && 'uat' || github.ref == 'refs/heads/dev' && 'dev'}}
+      environment: ${{steps.environment.outputs.environment}}
+    steps:
+      - name: Set environment output
+        id: environment
+        run: | 
+          echo ${{github.ref}}
+          environment : "environment=${{github.ref == 'refs/heads/prod' && 'prod' || github.ref == 'refs/heads/uat' && 'uat' || github.ref == 'refs/heads/dev' && 'dev'}}" >> "$GITHUB_OUTPUT"
   deploy:
     needs: environment
     runs-on: ubuntu-latest
+    if: ${{ needs.environment.outputs.environment != '' }}
     steps:
       - name: deploy
         run: echo "Deploying to the ${{needs.environment.outputs.environment}}"
