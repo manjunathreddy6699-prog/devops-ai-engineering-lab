@@ -30,5 +30,8 @@ jobs:
     steps:
       - name: deploy
         run: echo "Deploying to the ${{needs.environment.outputs.environment}}"
+      - name: Display environment configuration
+        run: |
+          echo "Environment: $ENVIRONMENT_NAME"
       
         
