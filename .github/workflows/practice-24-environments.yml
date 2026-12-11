@@ -25,10 +25,13 @@ jobs:
           echo "environment=${{github.ref == 'refs/heads/main' && 'prod' || github.ref == 'refs/heads/uat' && 'uat' || github.ref == 'refs/heads/dev' && 'dev'}}" >> "$GITHUB_OUTPUT"
   deploy:
     needs: environment
+    environment: ${{ needs.environment.outputs.environment }}
     runs-on: ubuntu-latest
     if: ${{ needs.environment.outputs.environment != '' }}
     steps:
       - name: deploy
         run: echo "Deploying to the ${{needs.environment.outputs.environment}}"
+      - name: Display environment configuration
+        run: echo "environment ${{vars.ENVIRONMENT_NAME}}"
       
         
