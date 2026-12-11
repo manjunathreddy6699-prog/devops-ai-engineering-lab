@@ -22,7 +22,7 @@ jobs:
         id: environment
         run: | 
           echo ${{github.ref}}
-          echo "environment=${{github.ref == 'refs/heads/prod' && 'prod' || github.ref == 'refs/heads/uat' && 'uat' || github.ref == 'refs/heads/dev' && 'dev'}}" >> "$GITHUB_OUTPUT"
+          echo "environment=${{github.ref == 'refs/heads/main' && 'prod' || github.ref == 'refs/heads/uat' && 'uat' || github.ref == 'refs/heads/dev' && 'dev'}}" >> "$GITHUB_OUTPUT"
   deploy:
     needs: environment
     runs-on: ubuntu-latest
