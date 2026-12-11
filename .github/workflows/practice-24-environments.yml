@@ -24,6 +24,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: deploy
-        run: "Deploying to the ${{needs.environment.outputs.environment}}"
+        run: echo "Deploying to the ${{needs.environment.outputs.environment}}"
       
         
