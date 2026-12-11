@@ -11,16 +11,24 @@ on:
 
       
 jobs:
-  deploy:
+  environment:
+    name: Set environment
     runs-on: ubuntu-latest
+    if: ${{ github.event_name == 'push'}}
+    outputs:
+      environment: ${{steps.environment.outputs.environment}}
+    steps:
+      - name: Set environment output
+        id: environment
+        run: | 
+          echo ${{github.ref}}
+          echo "environment=${{github.ref == 'refs/heads/prod' && 'prod' || github.ref == 'refs/heads/uat' && 'uat' || github.ref == 'refs/heads/dev' && 'dev'}}" >> "$GITHUB_OUTPUT"
+  deploy:
+    needs: environment
+    runs-on: ubuntu-latest
+    if: ${{ needs.environment.outputs.environment != '' }}
     steps:
       - name: deploy
-        if: "${{ github.ref_name == 'dev'}}"
-        run: echo "deploying to the ${{ github.ref_name}} "
-      - name: deploy 
-        if: "${{ github.ref_name == 'uat' }}"
-        run:  echo "deploying to the ${{ github.ref_name}} "
-      - name: deploy
-        if: "${{ github.ref_name == 'prod' }}"
-        run:  echo "deploying to the ${{ github.ref_name}}"
+        run: echo "Deploying to the ${{needs.environment.outputs.environment}}"
+      
         
