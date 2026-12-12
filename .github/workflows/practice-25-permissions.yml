@@ -5,7 +5,7 @@ on:
     branches: 
       - dev
     paths: 
-      - "*/*/practice-25-permissions.yml"
+      - ".github/workflows/practice-25-permissions.yml"
 
 permissions: 
   contents: read
@@ -14,8 +14,7 @@ jobs:
   build:
     runs-on: ubuntu-latest
     permissions: 
-      contents: 
-        read
+      contents: read
     steps:
       - name: print message
         run:  echo "this is build job"
@@ -24,8 +23,7 @@ jobs:
   test:
     runs-on: ubuntu-latest
     permissions: 
-      contents: 
-        read
+      contents: read
     steps:
       - name: print message
         run: echo "this is test job"
