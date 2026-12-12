@@ -1,0 +1,20 @@
+name: concurrency
+on: 
+  push:
+    branches:
+      - dev
+    paths:
+      - '.github/workflows/practice-27-concurrency.yml'
+jobs:
+
+  deploy:
+    concurrency: 
+      group: dev-deployment
+      cancel-in-progress: false
+    runs-on: ubuntu-latest
+    steps:
+      - name: print step
+        run: echo "Deployment started"
+      - name: Simulate deployment
+        run: sleep 60
+    
