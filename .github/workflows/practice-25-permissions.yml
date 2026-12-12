@@ -23,8 +23,10 @@ jobs:
   test:
     runs-on: ubuntu-latest
     permissions: 
-      contents: read
+      pull-requests: write
     steps:
       - name: print message
         run: echo "this is test job"
+      - name: checkout action 
+        uses: actions/checkout@v4
     
