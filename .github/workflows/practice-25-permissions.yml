@@ -29,4 +29,11 @@ jobs:
         run: echo "this is test job"
       - name: checkout action 
         uses: actions/checkout@v4
+      - name: Create GitHub issue
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh issue create \
+            --title "Testing GitHub token permissions" \
+            --body "Testing issues write permission from GitHub Actions"
     
