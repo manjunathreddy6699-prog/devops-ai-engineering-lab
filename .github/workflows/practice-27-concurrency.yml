@@ -3,6 +3,7 @@ on:
   push:
     branches:
       - dev
+      - uat
     paths:
       - '.github/workflows/practice-27-concurrency.yml'
 jobs:
