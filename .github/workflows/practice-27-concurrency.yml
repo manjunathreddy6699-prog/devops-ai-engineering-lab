@@ -4,6 +4,7 @@ on:
     branches:
       - dev
       - uat
+      - main
     paths:
       - '.github/workflows/practice-27-concurrency.yml'
 jobs:
