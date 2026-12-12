@@ -1,0 +1,32 @@
+name: permissions
+
+on: 
+  push: 
+    branches: 
+      - dev
+    paths: 
+      - "*/*/practice-25-permissions.yml"
+
+permissions: 
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions: 
+      contents: 
+        read
+    steps:
+      - name: print message
+        run:  echo "this is build job"
+        
+
+  test:
+    runs-on: ubuntu-latest
+    permissions: 
+      contents: 
+        read
+    steps:
+      - name: print message
+        run: echo "this is test job"
+    
