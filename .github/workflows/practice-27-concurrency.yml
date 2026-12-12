@@ -13,8 +13,8 @@ jobs:
       cancel-in-progress: false
     runs-on: ubuntu-latest
     steps:
-      - name: print step
-        run: echo "Deployment started"
       - name: Simulate deployment
         run: sleep 60
-    
+      - name: print step
+        run: echo "Deployment started"
+      
