@@ -9,7 +9,7 @@ jobs:
 
   deploy:
     concurrency: 
-      group: dev-deployment
+      group: deploy-${{ github.ref}}
       cancel-in-progress: false
     runs-on: ubuntu-latest
     steps:
